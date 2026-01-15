@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero-section">
+    <h1>Master Your Grades</h1>
+    <p>Calculate your SGPA, CGPA and Percentage with precision.</p>
+</section>
+
+<!-- Type Selector -->
+<div class="calculator-toggles">
+    <button id="show-sgpa-btn" class="toggle-btn active">Semwise SGPA</button>
+    <button id="show-cgpa-btn" class="toggle-btn">Overall CGPA</button>
+    <button id="show-perc-btn" class="toggle-btn">CGPA to Percentage</button>
+</div>
+
+<!-- SGPA Calculator (New) -->
+<div id="sgpa-section" class="card calculator-card">
+    <div class="card-header">
+        <h2>SGPA Calculator (Semester)</h2>
+        <button id="add-subject-btn" class="btn secondary-btn">+ Add Subject</button>
+    </div>
+
+    <div id="subject-container">
+        <div class="subject-row">
+            <input type="number" placeholder="Grade Point (e.g. 9)" class="grade-input" min="0" max="10" step="0.1">
+            <input type="number" placeholder="Credits (e.g. 4)" class="sub-credit-input" min="1">
+        </div>
+        <div class="subject-row">
+            <input type="number" placeholder="Grade Point" class="grade-input" min="0" max="10" step="0.1">
+            <input type="number" placeholder="Credits" class="sub-credit-input" min="1">
+        </div>
+        <div class="subject-row">
+            <input type="number" placeholder="Grade Point" class="grade-input" min="0" max="10" step="0.1">
+            <input type="number" placeholder="Credits" class="sub-credit-input" min="1">
+        </div>
+        <div class="subject-row">
+            <input type="number" placeholder="Grade Point" class="grade-input" min="0" max="10" step="0.1">
+            <input type="number" placeholder="Credits" class="sub-credit-input" min="1">
+        </div>
+    </div>
+
+    <div class="actions">
+        <button id="calculate-sgpa-btn" class="btn primary-btn">Calculate SGPA</button>
+        <button id="reset-sgpa-btn" class="btn text-btn">Reset</button>
+    </div>
+
+    <div id="sgpa-result-display" class="result-box hidden">
+        <span class="label">Your SGPA</span>
+        <span class="value" id="sgpa-value">0.00</span>
+    </div>
+</div>
+
+<!-- CGPA Calculator (Existing) -->
+<div id="cgpa-section" class="card calculator-card hidden">
+    <div class="card-header">
+        <h2>Overall CGPA Calculator</h2>
+        <button id="add-sem-btn" class="btn secondary-btn">+ Add Semester</button>
+    </div>
+
+    <div id="semester-container">
+        <!-- Initial rows -->
+        <div class="semester-row" data-id="1">
+            <span class="sem-label">Sem 1</span>
+            <input type="number" placeholder="Credits (e.g. 20)" class="credits-input" min="1">
+            <input type="number" placeholder="SGPA (e.g. 8.5)" class="sgpa-input" min="0" max="10" step="0.01">
+        </div>
+        <div class="semester-row" data-id="2">
+            <span class="sem-label">Sem 2</span>
+            <input type="number" placeholder="Credits" class="credits-input" min="1">
+            <input type="number" placeholder="SGPA" class="sgpa-input" min="0" max="10" step="0.01">
+        </div>
+    </div>
+
+    <div class="actions">
+        <button id="calculate-btn" class="btn primary-btn">Calculate CGPA</button>
+        <button id="reset-btn" class="btn text-btn">Reset</button>
+    </div>
+
+    <div id="result-display" class="result-box hidden">
+        <span class="label">Your CGPA</span>
+        <span class="value" id="cgpa-value">0.00</span>
+    </div>
+</div>
+
+<!-- Percentage Calculator (New) -->
+<div id="percentage-section" class="card calculator-card hidden">
+    <div class="card-header">
+        <h2>CGPA to Percentage Converter</h2>
+    </div>
+    <div class="converter-box">
+        <div class="input-group">
+            <label>CGPA</label>
+            <input type="number" id="perc-cgpa-input" placeholder="e.g. 8.5" step="0.01">
+        </div>
+        <div class="operator">× 9.5 =</div>
+        <div class="result-group">
+            <label>Percentage</label>
+            <span id="perc-result" class="perc-value">--%</span>
+        </div>
+        <button id="convert-btn" class="btn primary-btn small-btn">Convert</button>
+    </div>
+</div>
+{% endblock %}
